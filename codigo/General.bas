@@ -182,18 +182,18 @@ Sub GenerarDXF()
     Open Archivo For Output As #f
     
     ' ============================
-    '   SECCI覰 HEADER (UNIDADES)
+    '   SECCI脫N HEADER (UNIDADES)
     ' ============================
     Print #f, "0"
     Print #f, "SECTION"
     Print #f, "2"
     Print #f, "HEADER"
 
-    ' Establecer unidades en MIL蚆ETROS
+    ' Establecer unidades en MIL脥METROS
     Print #f, "9"
     Print #f, "$INSUNITS"
     Print #f, "70"
-    Print #f, "4"        ' 4 = mil韒etros
+    Print #f, "4"        ' 4 = mil铆metros
 
     Print #f, "0"
     Print #f, "ENDSEC"
@@ -213,7 +213,7 @@ Sub GenerarDXF()
     Print #f, "2"
     Print #f, "STYLE"
     Print #f, "70"
-    Print #f, "1"        ' n鷐ero de estilos
+    Print #f, "1"        ' n煤mero de estilos
 
     ' Estilo definido por el usuario
     Print #f, "0"
@@ -239,14 +239,14 @@ Sub GenerarDXF()
 
 
     ' ============================
-    '   SECCI覰 ENTITIES
+    '   SECCI脫N ENTITIES
     ' ============================
     Print #f, "0"
     Print #f, "SECTION"
     Print #f, "2"
     Print #f, "ENTITIES"
     
-    ' Llamamos a cada m骴ulo PASANDO f
+    ' Llamamos a cada m贸dulo PASANDO f
     Call CalcularCortes(f)
     If TbaConfig.DataBodyRange.Cells(4, 2) = 1 Then Call CalcularDoblez(f)
     If TbaConfig.DataBodyRange.Cells(3, 2) = 1 Then Call EscribirTexto(f)
@@ -389,7 +389,7 @@ Sub EscribirTexto(ByVal f As Integer)
     Dim y As Double
 
     ' ============================
-    '   SELECCI覰 DE POSICI覰
+    '   SELECCI脫N DE POSICI脫N
     ' ============================
     If TxtPosicion = 1 Then
         x = (Coordenadas(12, 1) + Coordenadas(13, 1)) / 2
@@ -416,7 +416,7 @@ Sub EscribirTexto(ByVal f As Integer)
     Print #f, "100"
     Print #f, "AcDbMText"
 
-    ' Punto de inserci髇
+    ' Punto de inserci贸n
     Print #f, "10"
     Print #f, x
     Print #f, "20"
@@ -432,11 +432,11 @@ Sub EscribirTexto(ByVal f As Integer)
     Print #f, "41"
     Print #f, 500
 
-    ' Rotaci髇
+    ' Rotaci贸n
     Print #f, "50"
     Print #f, TxtRotacion
 
-    ' Alineaci髇 Middle Center
+    ' Alineaci贸n Middle Center
     Print #f, "71"
     Print #f, 5
 
